@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Management System - Home</title>
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+    integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
+    crossorigin="anonymous"
+  />
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <!-- Navigation Bar -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow-sm">
+    <div class="container">
+      <a class="navbar-brand" href="/">StudentHub</a>
+      <button
+        class="navbar-toggler"
+        type="button"
+        data-bs-toggle="collapse"
+        data-bs-target="#mainNav"
+        aria-controls="mainNav"
+        aria-expanded="false"
+        aria-label="Toggle navigation"
+      >
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+          <li class="nav-item">
+            <a class="nav-link active" aria-current="page" href="/">Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/register.html">Register Student</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/students.html">Student List</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="container py-5">
+    <!-- Hero Section -->
+    <section class="card hero-card p-4 p-md-5 mb-5">
+      <div class="row align-items-center g-4">
+        <div class="col-lg-8">
+          <span class="badge bg-light text-primary mb-3 px-3 py-2">Node.js + Express.js + MongoDB + Mongoose</span>
+          <h1 class="display-6 fw-bold mb-3">Student Registration &amp; Management System</h1>
+          <p class="lead mb-4 opacity-90">
+            A full-stack RESTful web service and responsive web app to register students, browse records,
+            update details, and manage enrollments with MongoDB persistence and Mongoose validation.
+          </p>
+          <div class="d-flex flex-wrap gap-3">
+            <a href="/register.html" class="btn btn-light btn-lg fw-semibold text-primary">
+              + Register New Student
+            </a>
+            <a href="/students.html" class="btn btn-outline-light btn-lg">
+              View Student List
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Live Summary Stats -->
+    <section class="row g-4 mb-5">
+      <div class="col-md-4">
+        <div class="stat-card p-4 h-100">
+          <p class="text-muted text-uppercase small fw-semibold mb-1">Total Registered Students</p>
+          <h2 class="fw-bold text-primary mb-0" id="statTotalStudents">...</h2>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="stat-card p-4 h-100">
+          <p class="text-muted text-uppercase small fw-semibold mb-1">Active Departments</p>
+          <h2 class="fw-bold text-success mb-0" id="statDepartments">...</h2>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="stat-card p-4 h-100">
+          <p class="text-muted text-uppercase small fw-semibold mb-1">Latest Registration</p>
+          <h4 class="fw-bold text-dark mb-0 text-truncate" id="statLatestStudent">...</h4>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="row g-4">
+      <div class="col-md-4">
+        <div class="feature-card p-4 h-100">
+          <div class="icon-badge bg-primary-subtle text-primary mb-3">01</div>
+          <h5 class="fw-bold">Easy Registration</h5>
+          <p class="text-muted mb-0">
+            Register students with name, email, 10-digit mobile number, department, and academic year
+            with instant validation feedback.
+          </p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="feature-card p-4 h-100">
+          <div class="icon-badge bg-success-subtle text-success mb-3">02</div>
+          <h5 class="fw-bold">Search &amp; Manage</h5>
+          <p class="text-muted mb-0">
+            View all registered students in a responsive table, filter by academic year, search by keyword,
+            and edit or delete records anytime.
+          </p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="feature-card p-4 h-100">
+          <div class="icon-badge bg-warning-subtle text-warning-emphasis mb-3">03</div>
+          <h5 class="fw-bold">REST API &amp; MongoDB</h5>
+          <p class="text-muted mb-0">
+            Powered by Express.js REST endpoints (GET, POST, PUT, PATCH, DELETE), Mongoose schemas,
+            and MongoDB cloud/local persistence ready for Postman testing.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- REST API Quick Reference -->
+    <section class="content-card p-4 mt-5">
+      <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+        <div>
+          <h5 class="fw-bold mb-1">RESTful API Endpoints (Postman Ready)</h5>
+          <p class="text-muted small mb-0">Base URL: <code>/api/students</code> &bull; Health check: <code>GET /api/health</code></p>
+        </div>
+        <a href="/api/students" target="_blank" class="btn btn-outline-primary btn-sm">Open JSON API</a>
+      </div>
+      <div class="table-responsive">
+        <table class="table table-sm mb-0">
+          <thead>
+            <tr>
+              <th>Method</th>
+              <th>Endpoint</th>
+              <th>Description</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><span class="badge bg-success">GET</span></td><td><code>/api/students</code></td><td>Get all students (supports <code>?year=</code>, <code>?department=</code>, <code>?search=</code>)</td></tr>
+            <tr><td><span class="badge bg-success">GET</span></td><td><code>/api/students/:id</code></td><td>Get a single student by MongoDB ObjectId</td></tr>
+            <tr><td><span class="badge bg-primary">POST</span></td><td><code>/api/students</code></td><td>Create a new student with Mongoose validation</td></tr>
+            <tr><td><span class="badge bg-warning text-dark">PUT</span></td><td><code>/api/students/:id</code></td><td>Full update of an existing student</td></tr>
+            <tr><td><span class="badge bg-info text-dark">PATCH</span></td><td><code>/api/students/:id</code></td><td>Partial update of specific student fields</td></tr>
+            <tr><td><span class="badge bg-danger">DELETE</span></td><td><code>/api/students/:id</code></td><td>Delete a student by MongoDB ObjectId</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="py-3 text-center text-muted small">
+    <div class="container">
+      StudentHub &mdash; Built with Node.js, Express.js, MongoDB &amp; Bootstrap 5
+    </div>
+  </footer>
+
+  <script
+    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+    crossorigin="anonymous"
+  ></script>
+  <script src="/js/main.js"></script>
+  <script src="/js/home.js"></script>
+</body>
+</html>
